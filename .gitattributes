@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Preserve the validated formal image bytes.
+DefaultBuild/RL78_G16_UART_Transfer.hex -text
