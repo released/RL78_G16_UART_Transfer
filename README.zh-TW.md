@@ -50,11 +50,17 @@ ISR 不執行封包解析、Flash 操作或格式化 Log。
 
 ## 建置與檔案
 
+以 CS+ 與 CC-RL 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。
+
+<details><summary>選用命令列建置</summary>
+
 可直接使用已安裝的 CS+／CC-RL 建置。以下為在工程根目錄透過 Windows PowerShell 執行的替代入口：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 - 不同 CS+ 安裝路徑可使用 `-Compiler <CubeSuite+.exe>`。韌體編寫與建置不需要 Python 或 JSON editor。
 - 產生的 INC／identity 檔案為輸出，不作為設定輸入。App／Transfer wrapper 只建置各自工程。
@@ -135,3 +141,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 - [G16 設定與實驗索引](https://released.github.io/slide_boot_loader_for_RL78/uart-device.html#upgrade-g16-uart)
 - On-chip-debug Security ID 為 0xC4..0xCD 的十 bytes。Linker 與 CS+ debugger 都使用 00000000000000000000，本地建置檢查會驗證 linked／programmer HEX。C3 保持 85。
 - Serial-programming security ID 是另一項獨立設定。
+
+## 角色與啟動流程
+
+- 角色：Transfer。
+- [G16／UART Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-g16-uart)。
+- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。
+- Boot 與 App 維持配對的映像及 IRQ 契約。
